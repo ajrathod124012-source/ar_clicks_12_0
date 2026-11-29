@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AR CLICKS | AI Smart Photo Finder</title>
+<meta name="theme-color" content="#111111">
+<style>
+:root{--bg:#101010;--panel:#1a1a1a;--gold:#d4af67;--muted:#aaa;--white:#f7f4ed;--line:#39332a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,"Noto Sans Gujarati",sans-serif}
+header{padding:20px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;background:#101010ed;z-index:5}
+.brand{font-weight:900;letter-spacing:3px;color:var(--gold);font-size:22px}.tag{font-size:10px;color:#ddd;letter-spacing:2px;margin-top:4px}
+nav{display:flex;gap:8px;flex-wrap:wrap}button,.btn{border:1px solid var(--gold);background:var(--gold);color:#17130c;border-radius:10px;padding:12px 15px;font-weight:700;cursor:pointer}
+button.secondary{background:transparent;color:var(--gold)}button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:980px;margin:auto;padding:22px 16px 60px}.hero{border:1px solid var(--line);border-radius:20px;padding:32px 22px;text-align:center;background:radial-gradient(ellipse at top,#3b3020 0,#171717 55%,#111 100%)}
+.hero .eyebrow{color:var(--gold);letter-spacing:3px;font-size:11px}.hero h1{font-size:clamp(32px,8vw,56px);margin:15px 0 8px;letter-spacing:3px}.hero p{color:#ddd;line-height:1.6;max-width:620px;margin:0 auto 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.card h2,.card h3{margin:0 0 12px;color:var(--gold)}.muted{color:var(--muted);font-size:13px;line-height:1.55}
+label{display:block;margin:12px 0 6px;color:#ddd;font-size:13px}input,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #554a37;background:#101010;color:white;font-size:15px}
+input[type=file]{padding:9px} .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.hidden{display:none!important}
+.notice{border:1px solid #7c6337;background:#241d12;color:#f2d9a5;padding:12px;border-radius:10px;font-size:13px;line-height:1.5;margin-top:14px}
+.event{border:1px solid var(--line);padding:12px;border-radius:12px;margin-top:10px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+#qr{background:white;padding:10px;display:inline-block;border-radius:8px;margin-top:12px}
+footer{text-align:center;color:#777;font-size:12px;padding:24px;border-top:1px solid var(--line)}
+.small{font-size:11px;color:#999}.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:12px}.photos img{width:100%;height:110px;object-fit:cover;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">AR CLICKS</div><div class="tag">AI SMART PHOTO FINDER</div></div>
+ <nav><button class="secondary" onclick="show('home')">Home</button><button class="secondary" onclick="show('admin')">Photographer</button><button class="secondary" onclick="show('guest')">Guest</button></nav>
+</header>
+<main>
+<section id="home">
+ <div class="hero">
+  <div class="eyebrow">SCAN • SELFIE • FIND • DOWNLOAD</div>
+  <h1>YOUR MOMENTS.<br><span style="color:var(--gold)">YOUR PHOTOS.</span></h1>
+  <p>તમારા ખાસ પ્રસંગના ફોટા સરળતાથી શોધો. ઇવેન્ટનો QR કોડ સ્કેન કરો અને તમારી ફોટો ગેલેરી સુધી પહોંચો.</p>
+  <div class="actions" style="justify-content:center"><button onclick="show('guest')">Find My Photos</button><button class="secondary" onclick="show('admin')">Photographer Login</button></div>
+ </div>
+ <div class="grid">
+  <div class="card"><h3>01 · Event QR</h3><div class="muted">દરેક લગ્ન અથવા ઇવેન્ટ માટે અલગ QR કોડ.</div></div>
+  <div class="card"><h3>02 · Selfie Search</h3><div class="muted">મહેમાન પોતાની સેલ્ફીથી પોતાના ફોટા શોધી શકે.</div></div>
+  <div class="card"><h3>03 · HD Gallery</h3><div class="muted">મેચ થયેલા ફોટા ખાનગી રીતે જોવા અને ડાઉનલોડ કરવા.</div></div>
+ </div>
+ <div class="notice">આ હાલમાં મફત વેબસાઇટનો પ્રોટોટાઇપ છે. ક્લાઉડ અપલોડ, સુરક્ષિત લૉગિન અને વાસ્તવિક AI Face Matching જોડાયેલાં નથી.</div>
+</section>
+
+<section id="admin" class="hidden">
+ <div class="card">
+  <h2>Photographer Dashboard</h2>
+  <p class="muted">નવી ઇવેન્ટ બનાવો અને ટેસ્ટ માટે ફોટા પસંદ કરો.</p>
+  <label>Event / Wedding Name</label><input id="eventName" placeholder="ઉદાહરણ: Patel Wedding 2026">
+  <label>Event Date</label><input id="eventDate" type="date">
+  <label>ફોટા પસંદ કરો (હાલ ફક્ત આ બ્રાઉઝરમાં પ્રિવ્યૂ)</label><input id="photos" type="file" accept="image/*" multiple>
+  <div class="actions"><button onclick="createEvent()">Create Event & QR</button></div>
+  <div id="created" class="hidden">
+   <div class="notice">ઇવેન્ટ તૈયાર થઈ. આ QR હાલ આ પ્રોટોટાઇપનું પેજ ખોલે છે; જાહેર મહેમાનો માટે કામ કરાવવા વેબસાઇટ હોસ્ટ અને બેકએન્ડ જરૂરી છે.</div>
+   <div id="qr"></div><div id="eventLink" class="small"></div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:14px"><h2>તમારી આ બ્રાઉઝરની ઇવેન્ટ્સ</h2><div id="eventList" class="muted">હજુ કોઈ ઇવેન્ટ નથી.</div></div>
+</section>
+
+<section id="guest" class="hidden">
+ <div class="card">
+  <h2>Find Your Photos</h2>
+  <p class="muted">ફોટોગ્રાફરે આપેલો Event Code દાખલ કરો.</p>
+  <label>Event Code</label><input id="guestCode" placeholder="જેમ કે ARC-123456">
+  <label>તમારી Selfie પસંદ કરો</label><input id="selfie" type="file" accept="image/*" capture="user">
+  <label style="display:flex;gap:9px;align-items:flex-start"><input id="consent" type="checkbox" style="width:auto;margin-top:2px"> હું આ ઇવેન્ટના ફોટા શોધવા માટે મારી સેલ્ફીના ઉપયોગની સંમતિ આપું છું.</label>
+  <div class="actions"><button onclick="tryMatch()">Find My Photos</button></div>
+  <div id="guestResult" class="notice hidden"></div>
+ </div>
+</section>
+</main>
+<footer>© AR CLICKS · Your Moments. Your Photos.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const events=[];
+function show(id){['home','admin','guest'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));if(id==='admin')renderEvents();window.scrollTo(0,0)}
+function createEvent(){
+ const name=document.getElementById('eventName').value.trim();
+ if(!name){alert('કૃપા કરીને ઇવેન્ટનું નામ લખો.');return}
+ const code='ARC-'+Math.random().toString(36).slice(2,8).toUpperCase();
+ const date=document.getElementById('eventDate').value;
+ const files=[...document.getElementById('photos').files];
+ const item={name,code,date,count:files.length};
+ events.push(item);
+ document.getElementById('created').classList.remove('hidden');
+ document.getElementById('qr').innerHTML='';
+ const link=location.href.split('?')[0]+'?event='+code;
+ if(window.QRCode)new QRCode(document.getElementById('qr'),{text:link,width:180,height:180});
+ document.getElementById('eventLink').textContent='Event Code: '+code+' · '+link;
+ document.getElementById('guestCode').value=code;
+ renderEvents();
+}
+function renderEvents(){
+ const box=document.getElementById('eventList');
+ if(!events.length){box.textContent='હજુ કોઈ ઇવેન્ટ નથી.';return}
+ box.innerHTML=events.map(e=>`<div class="event"><div><b>${escapeHtml(e.name)}</b><div class="small">${e.code} · ${e.count} પસંદ કરેલા ફોટા</div></div><button class="secondary" onclick="copyCode('${e.code}')">Copy Code</button></div>`).join('');
+}
+function copyCode(code){navigator.clipboard?.writeText(code);alert('Event Code: '+code)}
+function tryMatch(){
+ const code=document.getElementById('guestCode').value.trim();
+ const file=document.getElementById('selfie').files[0];
+ const consent=document.getElementById('consent').checked;
+ const result=document.getElementById('guestResult');
+ result.classList.remove('hidden');
+ if(!code||!file||!consent){result.textContent='કૃપા કરીને Event Code, Selfie અને સંમતિ આપો.';return}
+ result.textContent='તમારી વિનંતી નોંધાઈ છે, પરંતુ વાસ્તવિક AI Face Matching અને Cloud Gallery હજી જોડાયેલાં નથી. આ ડેમો કોઈ ફોટો અપલોડ કરતું નથી.';
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const params=new URLSearchParams(location.search);if(params.get('event')){show('guest');document.getElementById('guestCode').value=params.get('event')}
+</script>
+</body></html>
